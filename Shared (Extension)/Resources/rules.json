@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "action": { "type": "block" },
+        "condition": {
+            "urlFilter": "||mc.yandex.ru/",
+            "domains": [ "amd.online" ],
+            "resourceTypes": [ "script", "image", "xmlhttprequest", "ping", "other" ]
+        }
+    },
+    {
+        "id": 2,
+        "action": { "type": "block" },
+        "condition": {
+            "urlFilter": "||counter.yadro.ru/hit",
+            "domains": [ "amd.online" ],
+            "resourceTypes": [ "image" ]
+        }
+    }
+]

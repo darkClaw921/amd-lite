@@ -1,0 +1,11 @@
+# macOS and local Xcode state
+.DS_Store
+xcuserdata/
+*.xcuserstate
+
+# Build output and signed archives
+/build/
+/DerivedData/
+*.xcarchive
+*.ipa
+*.mobileprovision

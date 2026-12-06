@@ -1,10 +1,10 @@
 {
     "extension_name": {
-        "message": "amd-lite",
+        "message": "AMD Lite",
         "description": "The display name for the extension."
     },
     "extension_description": {
-        "message": "This is amd-lite. You should tell us what your extension does here.",
+        "message": "Moves the video player under the anime details and reduces background loading on amd.online.",
         "description": "Description of what the extension does."
     }
 }

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 1200 512" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">AMD Lite для Safari</title>
+  <desc id="hero-desc">В окне amd.online плеер перемещается под карточку аниме, переключает серию и показывает, где остановился просмотр.</desc>
+
+  <defs>
+    <linearGradient id="canvas" x2="1" y2="1">
+      <stop stop-color="#091321"/>
+      <stop offset="1" stop-color="#0d1428"/>
+    </linearGradient>
+    <radialGradient id="mint-haze">
+      <stop stop-color="#43dcc5" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#43dcc5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violet-haze">
+      <stop stop-color="#8d79ff" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#8d79ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="window" x2="0" y2="1">
+      <stop stop-color="#17273b"/>
+      <stop offset="1" stop-color="#101a2a"/>
+    </linearGradient>
+    <linearGradient id="video" x2="1" y2="1">
+      <stop stop-color="#164249"/>
+      <stop offset=".54" stop-color="#142a39"/>
+      <stop offset="1" stop-color="#27294c"/>
+    </linearGradient>
+    <linearGradient id="accent">
+      <stop stop-color="#76ead5"/>
+      <stop offset="1" stop-color="#a4a2ff"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#adbcdd" stroke-opacity=".09"/>
+    </pattern>
+    <clipPath id="bounds">
+      <rect width="1200" height="512" rx="28"/>
+    </clipPath>
+    <clipPath id="video-bounds">
+      <rect x="570" y="238" width="540" height="104" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .player { animation: move-player 9s ease-in-out infinite; }
+    .episode-seven { animation: select-seven 9s ease-in-out infinite; }
+    .progress { transform-origin: 593px 324px; animation: play 9s ease-in-out infinite; }
+    .route { animation: draw-route 9s linear infinite; }
+    @keyframes move-player {
+      0%, 16%, 54%, 100% { transform: translateY(0); }
+      31%, 36% { transform: translateY(92px); }
+    }
+    @keyframes select-seven {
+      0%, 55%, 100% { opacity: 1; }
+      66%, 94% { opacity: 0; }
+    }
+    @keyframes play {
+      0%, 16%, 54%, 100% { transform: scaleX(1); }
+      31%, 36% { transform: scaleX(.76); }
+      84%, 94% { transform: scaleX(1.46); }
+    }
+    @keyframes draw-route {
+      to { stroke-dashoffset: 48; }
+    }
+    svg:target :is(.player, .episode-seven, .progress, .route) { animation: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .player, .episode-seven, .progress, .route { animation: none; }
+    }
+  </style>
+
+  <g clip-path="url(#bounds)">
+    <rect width="1200" height="512" fill="url(#canvas)"/>
+    <ellipse cx="124" cy="391" rx="479" ry="331" fill="url(#mint-haze)"/>
+    <ellipse cx="1081" cy="178" rx="533" ry="337" fill="url(#violet-haze)"/>
+    <rect x="490" width="710" height="512" fill="url(#grid)"/>
+    <path d="M0 472H1200" stroke="#9eabd0" stroke-opacity=".17"/>
+
+    <g font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
+      <g transform="translate(64 69)">
+        <rect width="47" height="47" rx="13" fill="#172e3d" stroke="#67d8c6" stroke-opacity=".51"/>
+        <path d="M10 29h8l6-15 7 22 6-13" fill="none" stroke="#87ead8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="64" y="20" fill="#8caaaf" font-size="12" font-weight="700" letter-spacing="2">SAFARI WEB EXTENSION</text>
+        <text x="64" y="39" fill="#cad6eb" font-size="15">amd.online</text>
+      </g>
+
+      <text x="60" y="222" fill="#f6f8fe" font-size="86" font-weight="760" letter-spacing="-7">AMD <tspan fill="url(#accent)">Lite</tspan></text>
+      <text x="65" y="280" fill="#eff6ff" font-size="29" font-weight="640">Плеер под карточкой</text>
+      <text x="65" y="323" fill="#b8c9da" font-size="19">
+        <tspan x="65" dy="0">Серии меняются без перезагрузки.</tspan>
+        <tspan x="65" dy="31">Прогресс хранится на устройстве.</tspan>
+      </text>
+
+      <g fill="#bbcede" font-size="14" font-weight="610">
+        <rect x="65" y="401" width="79" height="30" rx="15" fill="#182639" stroke="#35445b"/>
+        <text x="104.5" y="421" text-anchor="middle">macOS</text>
+        <rect x="155" y="401" width="54" height="30" rx="15" fill="#182639" stroke="#35445b"/>
+        <text x="182" y="421" text-anchor="middle">iOS</text>
+        <rect x="220" y="401" width="82" height="30" rx="15" fill="#182639" stroke="#35445b"/>
+        <text x="261" y="421" text-anchor="middle">iPadOS</text>
+      </g>
+
+      <!-- Browser frame and the anime details card. -->
+      <rect x="540" y="74" width="615" height="389" rx="23" fill="#050911" opacity=".45"/>
+      <rect x="548" y="53" width="596" height="401" rx="20" fill="url(#window)" stroke="#41516b"/>
+      <path d="M548 99h596" stroke="#3c4f66"/>
+      <g fill="#8c9dbc">
+        <circle cx="571" cy="76" r="3.2" opacity=".75"/>
+        <circle cx="584" cy="76" r="3.2" opacity=".5"/>
+        <circle cx="597" cy="76" r="3.2" opacity=".35"/>
+      </g>
+      <rect x="735" y="64" width="222" height="24" rx="8" fill="#101b2b" stroke="#32475d"/>
+      <text x="846" y="80" fill="#b8cadb" font-size="12" text-anchor="middle">amd.online</text>
+
+      <rect x="565" y="114" width="562" height="98" rx="12" fill="#142133" stroke="#34435b"/>
+      <rect x="580" y="128" width="55" height="68" rx="7" fill="#232e51"/>
+      <path d="M586 185l15-22 11 12 10-18 8 28Z" fill="#6e79c3" opacity=".54"/>
+      <circle cx="614" cy="148" r="7" fill="#ad9af5"/>
+      <text x="654" y="148" fill="#bbcde0" font-size="12" font-weight="650" letter-spacing="1.3">КАРТОЧКА АНИМЕ</text>
+      <rect x="654" y="161" width="156" height="6" rx="3" fill="#5b6d88"/>
+      <rect x="654" y="177" width="111" height="5" rx="2.5" fill="#344b61"/>
+      <rect x="936" y="151" width="162" height="28" rx="14" fill="#193a3b" stroke="#3d6968"/>
+      <path d="m949 165 3 3 6-7" fill="none" stroke="#8de9d4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="968" y="169.5" fill="#aaeada" font-size="12" font-weight="650">Серия 08 сохранена</text>
+      <g class="episode-seven">
+        <rect x="962" y="155" width="129" height="20" rx="5" fill="#193a3b"/>
+        <text x="968" y="169.5" fill="#aaeada" font-size="12" font-weight="650">Серия 07 сохранена</text>
+      </g>
+
+      <!-- The old position remains visible as a dashed outline. -->
+      <rect x="565" y="321" width="562" height="124" rx="13" fill="#151f30" stroke="#6b7798" stroke-opacity=".55" stroke-dasharray="5 6"/>
+      <text x="846" y="412" fill="#a8b6cf" font-size="12" font-weight="620" letter-spacing="1.25" text-anchor="middle">ПРЕЖНЕЕ МЕСТО ПЛЕЕРА</text>
+      <path class="route" d="M1135 375V231" fill="none" stroke="#85e6d2" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="4 8"/>
+      <path d="m1131 237 4-6 4 6" fill="none" stroke="#85e6d2" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <g class="player">
+        <rect x="559" y="227" width="562" height="124" rx="13" fill="#08151f" opacity=".65"/>
+        <rect x="565" y="224" width="562" height="124" rx="13" fill="#142631" stroke="#75dbc9" stroke-width="1.25"/>
+        <rect x="570" y="238" width="540" height="104" rx="10" fill="url(#video)"/>
+        <g clip-path="url(#video-bounds)" fill="none" stroke-width="1.4">
+          <path d="M560 312c91-73 146-50 224 8 61 45 151 58 333-56" stroke="#6fe4cc" opacity=".25"/>
+          <path d="M557 326c91-73 153-49 231 9 61 45 155 47 333-63" stroke="#6fe4cc" opacity=".16"/>
+          <path d="M554 341c91-73 157-48 235 10 61 45 158 37 333-79" stroke="#a99fff" opacity=".17"/>
+        </g>
+        <text x="591" y="266" fill="#d9e9ee" font-size="12" font-weight="650">Amedia</text>
+        <circle cx="844" cy="287" r="23" fill="#123039" stroke="#7cddd2" stroke-opacity=".76"/>
+        <path d="m839 277 15 10-15 10Z" fill="#a3f0de"/>
+        <rect x="593" y="323" width="344" height="3" rx="1.5" fill="#516478"/>
+        <rect class="progress" x="593" y="323" width="139" height="3" rx="1.5" fill="#86ead3"/>
+
+        <g font-size="11" font-weight="700" text-anchor="middle">
+          <rect x="981" y="308" width="29" height="20" rx="6" fill="#192638" stroke="#43536d"/>
+          <text x="995.5" y="322" fill="#b9cde1">06</text>
+          <rect x="1017" y="308" width="29" height="20" rx="6" fill="#192638" stroke="#43536d"/>
+          <text x="1031.5" y="322" fill="#b9cde1">07</text>
+          <rect x="1053" y="308" width="29" height="20" rx="6" fill="#83e3cd"/>
+          <text x="1067.5" y="322" fill="#10283a">08</text>
+          <g class="episode-seven">
+            <rect x="1017" y="308" width="29" height="20" rx="6" fill="#83e3cd"/>
+            <text x="1031.5" y="322" fill="#10283a">07</text>
+            <rect x="1053" y="308" width="29" height="20" rx="6" fill="#192638" stroke="#43536d"/>
+            <text x="1067.5" y="322" fill="#b9cde1">08</text>
+          </g>
+        </g>
+      </g>
+
+      <text x="65" y="495" fill="#a5b6ca" font-size="12" font-weight="640" letter-spacing="1.3">AMD LITE</text>
+      <text x="1136" y="495" fill="#a5b6ca" font-size="12" text-anchor="end">Safari · amd.online</text>
+    </g>
+  </g>
+  <rect x=".5" y=".5" width="1199" height="511" rx="28" fill="none" stroke="#556585"/>
+</svg>

@@ -1,0 +1,35 @@
+#dle-content > article > .player_blok {
+    margin-block: 16px 24px;
+}
+
+body > .wrapper > .wrapper-main > .content > .animefilm:has(+ #amdHomeLayout),
+body#pmovie .content > .animefilm > .ya-rtb-block:has(> [id="yandex_rtb_R-A-18318466-1"]),
+body#pmovie .content > .animefilm > .srochno,
+#dle-content > article .player_blok .pmovie__player > .amd-adfree-banner,
+#dle-content .tabs-block__select button[hidden] {
+    display: none !important;
+}
+
+#dle-content .amd-lite-player-prompt {
+    padding: 16px;
+}
+
+.amd-lite-player-progress,
+.amd-lite-card-progress {
+    display: block;
+    font-size: 0.875em;
+    font-weight: 600;
+}
+
+.amd-lite-player-progress {
+    margin-block: 0.4em 0.75em;
+}
+
+.amd-lite-card-progress {
+    margin-block-start: 0.25em;
+}
+
+#dle-content > article :is(.animefilm2, .page__reviews-block, .page__comments-list) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 360px;
+}

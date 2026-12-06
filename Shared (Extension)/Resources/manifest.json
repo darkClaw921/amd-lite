@@ -4,7 +4,7 @@
 
     "name": "__MSG_extension_name__",
     "description": "__MSG_extension_description__",
-    "version": "1.0",
+    "version": "1.8",
 
     "icons": {
         "48": "images/icon-48.png",
@@ -14,20 +14,23 @@
         "512": "images/icon-512.png"
     },
 
-    "background": {
-        "scripts": [ "background.js" ],
-        "type": "module"
+    "host_permissions": [ "https://amd.online/*" ],
+
+    "declarative_net_request": {
+        "rule_resources": [{ "id": "amd_metrics", "enabled": true, "path": "rules.json" }]
     },
 
     "content_scripts": [{
         "js": [ "content.js" ],
-        "matches": [ "*://example.com/*" ]
+        "css": [ "content.css" ],
+        "matches": [ "https://amd.online/*" ],
+        "run_at": "document_start"
     }],
 
     "action": {
         "default_popup": "popup.html",
-        "default_icon": "images/toolbar-icon.svg"
+        "default_icon": "images/icon-48.png"
     },
 
-    "permissions": [ ]
+    "permissions": [ "declarativeNetRequest", "storage" ]
 }
